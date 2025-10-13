@@ -133,14 +133,14 @@ export default function Forms({
                         type="checkbox"
                         checked={possuiVT}
                         onChange={(e) => setPossuiVT(e.target.checked)}
-                        className="peer size-6 cursor-pointer transition-all duration-150 appearance-none rounded-md border border-slate-300 hover:bg-slate-200 active:bg-slate-300 checked:hover:!bg-blue-600 checked:active:!bg-blue-800 checked:bg-blue-500 checked:border-blue-500"
+                        className="peer size-6 cursor-pointer transition-all duration-150 appearance-none rounded-md border border-slate-500 hover:bg-slate-200 active:bg-slate-300 checked:hover:!bg-blue-600 checked:active:!bg-blue-800 checked:bg-blue-500 checked:border-blue-500"
                         id="checkbox"
                     />
                     <span className="absolute text-white opacity-0 peer-checked:opacity-100 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
                         <Check size="16" strokeWidth="4" />
                     </span>
                 </label>
-                <label htmlFor="checkbox" className="text-black/75">
+                <label htmlFor="checkbox" className="text-black/75 select-none">
                     Possui Vale Transporte (VT)?
                 </label>
             </div>

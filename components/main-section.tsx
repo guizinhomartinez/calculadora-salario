@@ -1,6 +1,7 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import Forms from "./forms/forms";
 import calculateFinalValues from "../functions/calculate-final-values";
+import { ArrowLeft } from "lucide-react";
 
 const allStrings = [
     "Salário hora",
@@ -67,6 +68,8 @@ export interface DadosFormularioInterface {
 
 export default function MainSection() {
     const [seeResults, setSeeResults] = useState(false);
+    const [seeData, setSeeData] = useState(false);
+    const [data, setData] = useState<any>([]);
 
     const [salarioMensal, setSalarioMensal] = useState<string>("0");
     const [jornadasMensal, setJornadasMensal] = useState<string>("");
@@ -123,6 +126,8 @@ export default function MainSection() {
             valorPassagens: Number(valorPassagens),
         };
 
+        setData(dadosFormulario);
+
         // console.log(dadosFormulario);
 
         const result = calculateFinalValues(dadosFormulario, possuiVT);
@@ -136,12 +141,29 @@ export default function MainSection() {
     });
 
     useEffect(() => {
-        if (Number(heFeitasHoras) === 0) setPercentHe("0");
+        if (Number(heFeitasHoras) === 0) setPercentHe("");
     }, [heFeitasHoras, percentHe]);
 
     useEffect(() => {
-        if (Number(hnFeitasHoras) === 0) setPercentHn("0");
+        if (Number(hnFeitasHoras) === 0) setPercentHn("");
     }, [hnFeitasHoras, percentHn]);
+
+    const labels: Record<string, string> = {
+        salarioMensal: "Salário Mensal",
+        jornadasMensal: "Jornada Mensal",
+        diasUteis: "Dias Úteis",
+        dsrMes: "DSR do Mês",
+        heFeitasHoras: "Horas Extras Feitas",
+        percentHe: "Percentual da HE",
+        hnFeitasHoras: "Horas Noturnas Feitas",
+        percentHn: "Percentual da HN",
+        semanasFaltosas: "Semanas Faltosas",
+        totalFaltas: "Total de Faltas",
+        atrasosHoras: "Horas de Atraso",
+        possuiVT: "Possui Vale Transporte (VT)",
+        valorPassagens: "Valor das Passagens",
+        viagens: "Viagens",
+    };
 
     return (
         <div className="flex flex-col gap-2 justify-center items-center p-3 mb-12">
@@ -183,6 +205,24 @@ export default function MainSection() {
                         <h1 className="text-2xl font-bold text-center">
                             Resultados:
                         </h1>
+                        <button
+                            className="max-w-48 px-3 py-2 w-full mx-auto rounded-lg border border-blue-400 hover:bg-blue-400 active:bg-blue-500 active:scale-95 text-black cursor-pointer transition-all duration-100"
+                            onClick={() => setSeeData((prev) => !prev)}
+                        >
+                            Ver dados enviados
+                        </button>
+                        {seeData && (
+                            <div className="bg-blue-100/75 border border-black/20 rounded-lg overflow-hidden p-4 flex flex-col justify-center">
+                                {Object.entries(data).map(([key, value]) => (
+                                    <p key={key} className="text-justify">
+                                        <strong>{labels[key] ?? key}:</strong>{" "}
+                                        {String(value)
+                                            .replace("false", "não")
+                                            .replace("true", "sim")}
+                                    </p>
+                                ))}
+                            </div>
+                        )}
                         <div className="bg-blue-100/75 border border-black/20 rounded-lg overflow-hidden">
                             <div className="flex justify-between items-start">
                                 <div className="[&>:nth-child(2n+1)]:bg-blue-200 [&>:nth-child(1n+1)]:bg-blue-200/40 border-r border-r-black/20 flex-1">
@@ -195,7 +235,7 @@ export default function MainSection() {
                                         </p>
                                     ))}
                                 </div>
-                                <div className="[&>:nth-child(2n+1)]:bg-blue-200 [&>:nth-child(1n+1)]:bg-blue-200/40 flex-1">
+                                <div className="[&>:nth-child(2n+1)]:bg-blue-200 [&>:nth-child(1n+1)]:bg-blue-200/25 flex-1">
                                     {finalValues.map((element, index) => (
                                         <p
                                             key={index}
@@ -207,6 +247,14 @@ export default function MainSection() {
                                 </div>
                             </div>
                         </div>
+                        <button
+                            className="px-3 py-2 w-full rounded-lg bg-blue-500 hover:bg-blue-600 active:bg-blue-700 active:scale-95 text-white cursor-pointer transition-all duration-100 flex justify-between items-center"
+                            onClick={() => location.reload()}
+                        >
+                            <ArrowLeft size="20" />
+                            Recomeçar
+                            <ArrowLeft className="opacity-0" />
+                        </button>
                     </div>
                 )}
             </div>

@@ -19,7 +19,7 @@ export default function FormsInput({
 
     return (
         <div className="flex flex-col gap-1" key={id}>
-            <label htmlFor={id} className="font-semibold text-lg">
+            <label htmlFor={id} className="font-semibold text-lg select-none">
                 {text}:
             </label>
             {!changeInput && (
