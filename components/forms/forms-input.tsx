@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 
 export default function FormsInput({
     text,
@@ -7,6 +7,7 @@ export default function FormsInput({
     children,
     value,
     onChange,
+    ref,
 }: {
     text: string;
     placeholder: string;
@@ -14,6 +15,7 @@ export default function FormsInput({
     children?: ReactNode;
     value?: string;
     onChange?: any;
+    ref?: RefObject<HTMLInputElement | null>;
 }) {
     const id = text.replace(" ", "-").toLowerCase().trim();
 
@@ -26,6 +28,7 @@ export default function FormsInput({
                 <input
                     type="[0-9]+"
                     id={id}
+                    ref={ref}
                     className="input-style"
                     placeholder={placeholder}
                     required

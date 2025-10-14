@@ -17,20 +17,11 @@ export default function Forms({
     salarioMensal,
     semanasFaltosas,
     totalFaltas,
-    setAtrasosHoras,
-    setDiasUteis,
-    setDsrMes,
     setHeFeitasHoras,
     setHnFeitasHoras,
-    setJornadasMensal,
     setPercentHe,
     setPercentHn,
     setPossuiVT,
-    setSalarioMensal,
-    setSemanasFaltosas,
-    setTotalFaltas,
-    setValorPassagens,
-    setViagens,
     valorPassagens,
     viagens,
 }: FormsData) {
@@ -44,10 +35,9 @@ export default function Forms({
                     id="salário-mensal"
                     className="input-style"
                     prefix="R$"
-                    placeholder="1518.00"
+                    placeholder="R$1518.00"
                     decimalsLimit={2}
-                    value={salarioMensal}
-                    onValueChange={(value) => setSalarioMensal(value ?? "0")} // value is already a dot-decimal string
+                    ref={salarioMensal}
                     required
                 />
             </FormsInput>
@@ -55,22 +45,19 @@ export default function Forms({
             <FormsInput
                 text="Jornadas mensal (em horas)"
                 placeholder="220"
-                value={jornadasMensal}
-                onChange={(e: any) => setJornadasMensal(e.target.value)}
+                ref={jornadasMensal}
             />
 
             <div className="forms-rows">
                 <FormsInput
                     text="Dias úteis"
-                    placeholder="30"
-                    value={diasUteis}
-                    onChange={(e: any) => setDiasUteis(e.target.value)}
+                    placeholder="25"
+                    ref={diasUteis}
                 />
                 <FormsInput
                     text="DSR no mês"
                     placeholder="5"
-                    value={dsrMes}
-                    onChange={(e: any) => setDsrMes(e.target.value)}
+                    ref={dsrMes}
                 />
             </div>
 
@@ -111,20 +98,17 @@ export default function Forms({
             <FormsInput
                 text="Semanas faltosas"
                 placeholder="0"
-                value={semanasFaltosas}
-                onChange={(e: any) => setSemanasFaltosas(e.target.value)}
+                ref={semanasFaltosas}
             />
             <FormsInput
                 text="Total de faltas"
                 placeholder="0"
-                value={totalFaltas}
-                onChange={(e: any) => setTotalFaltas(e.target.value)}
+                ref={totalFaltas}
             />
             <FormsInput
                 text="Atrasos (em horas)"
                 placeholder="0"
-                value={atrasosHoras}
-                onChange={(e: any) => setAtrasosHoras(e.target.value)}
+                ref={atrasosHoras}
             />
 
             <div className="flex gap-1.5 items-center pb-2">
@@ -159,18 +143,14 @@ export default function Forms({
                                 prefix="R$"
                                 placeholder="4.25"
                                 decimalsLimit={2}
-                                value={valorPassagens}
-                                onValueChange={(value) =>
-                                    setValorPassagens(value ?? "0")
-                                } // value is already a dot-decimal string
+                                ref={valorPassagens}
                                 required
                             />
                         </FormsInput>
                         <FormsInput
                             text="Número de viagens por dia"
                             placeholder="2"
-                            value={viagens}
-                            onChange={(e: any) => setViagens(e.target.value)}
+                            ref={viagens}
                         />
                     </div>
                 </div>

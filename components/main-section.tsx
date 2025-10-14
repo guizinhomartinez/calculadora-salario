@@ -1,4 +1,11 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import {
+    useEffect,
+    useRef,
+    useState,
+    type Dispatch,
+    type RefObject,
+    type SetStateAction,
+} from "react";
 import Forms from "./forms/forms";
 import calculateFinalValues from "../functions/calculate-final-values";
 import { ArrowLeft } from "lucide-react";
@@ -18,14 +25,10 @@ const allStrings = [
 ];
 
 export interface FormsData {
-    salarioMensal: string;
-    setSalarioMensal: Dispatch<SetStateAction<string>>;
-    jornadasMensal: string;
-    setJornadasMensal: Dispatch<SetStateAction<string>>;
-    diasUteis: string;
-    setDiasUteis: Dispatch<SetStateAction<string>>;
-    dsrMes: string;
-    setDsrMes: Dispatch<SetStateAction<string>>;
+    salarioMensal: RefObject<HTMLInputElement | null>;
+    jornadasMensal: RefObject<HTMLInputElement | null>;
+    diasUteis: RefObject<HTMLInputElement | null>;
+    dsrMes: RefObject<HTMLInputElement | null>;
     heFeitasHoras: string;
     setHeFeitasHoras: Dispatch<SetStateAction<string>>;
     percentHe: string;
@@ -34,18 +37,13 @@ export interface FormsData {
     setHnFeitasHoras: Dispatch<SetStateAction<string>>;
     percentHn: string;
     setPercentHn: Dispatch<SetStateAction<string>>;
-    semanasFaltosas: string;
-    setSemanasFaltosas: Dispatch<SetStateAction<string>>;
-    totalFaltas: string;
-    setTotalFaltas: Dispatch<SetStateAction<string>>;
-    atrasosHoras: string;
-    setAtrasosHoras: Dispatch<SetStateAction<string>>;
+    semanasFaltosas: RefObject<HTMLInputElement | null>;
+    totalFaltas: RefObject<HTMLInputElement | null>;
+    atrasosHoras: RefObject<HTMLInputElement | null>;
     possuiVT: boolean;
     setPossuiVT: Dispatch<SetStateAction<boolean>>;
-    valorPassagens: string;
-    setValorPassagens: Dispatch<SetStateAction<string>>;
-    viagens: string;
-    setViagens: Dispatch<SetStateAction<string>>;
+    valorPassagens: RefObject<HTMLInputElement | null>;
+    viagens: RefObject<HTMLInputElement | null>;
     handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
 }
 
@@ -71,20 +69,21 @@ export default function MainSection() {
     const [seeData, setSeeData] = useState(false);
     const [data, setData] = useState<any>([]);
 
-    const [salarioMensal, setSalarioMensal] = useState<string>("0");
-    const [jornadasMensal, setJornadasMensal] = useState<string>("");
-    const [diasUteis, setDiasUteis] = useState<string>("");
-    const [dsrMes, setDsrMes] = useState<string>("");
     const [heFeitasHoras, setHeFeitasHoras] = useState<string>("");
     const [percentHe, setPercentHe] = useState<string>("");
     const [hnFeitasHoras, setHnFeitasHoras] = useState<string>("");
     const [percentHn, setPercentHn] = useState<string>("");
-    const [semanasFaltosas, setSemanasFaltosas] = useState<string>("");
-    const [totalFaltas, setTotalFaltas] = useState<string>("");
-    const [atrasosHoras, setAtrasosHoras] = useState<string>("");
     const [possuiVT, setPossuiVT] = useState<boolean>(false);
-    const [valorPassagens, setValorPassagens] = useState<string>("");
-    const [viagens, setViagens] = useState<string>("");
+
+    const salarioMensal = useRef<HTMLInputElement | null>(null);
+    const jornadasMensal = useRef<HTMLInputElement | null>(null);
+    const diasUteis = useRef<HTMLInputElement | null>(null);
+    const dsrMes = useRef<HTMLInputElement | null>(null);
+    const semanasFaltosas = useRef<HTMLInputElement | null>(null);
+    const totalFaltas = useRef<HTMLInputElement | null>(null);
+    const atrasosHoras = useRef<HTMLInputElement | null>(null);
+    const valorPassagens = useRef<HTMLInputElement | null>(null);
+    const viagens = useRef<HTMLInputElement | null>(null);
 
     const [finalValues, setFinalValues] = useState<number[]>([
         0, // Salário hora,
@@ -104,40 +103,37 @@ export default function MainSection() {
         e.preventDefault();
         setSeeResults(true);
 
-        const sanitized = salarioMensal
+        const sanitized = salarioMensal.current?.value
             .replace(/[^\d.-]/g, "")
             .replace(",", ".");
         const salarioNumber = Number(sanitized);
 
-        const sanitizedPassagm = valorPassagens
+        const sanitizedPassagm = valorPassagens.current?.value
             .replace(/[^\d.-]/g, "")
             .replace(",", ".");
         const valorPassagensFinal = Number(sanitizedPassagm);
 
         const dadosFormulario: DadosFormularioInterface = {
-            salarioMensal: Number(salarioNumber),
-            jornadasMensal: Number(jornadasMensal),
-            diasUteis: Number(diasUteis),
-            dsrMes: Number(dsrMes),
+            salarioMensal: Number(salarioNumber ?? 0),
+            jornadasMensal: Number(jornadasMensal.current?.value ?? 0),
+            diasUteis: Number(diasUteis.current?.value ?? 0),
+            dsrMes: Number(dsrMes.current?.value ?? 0),
             heFeitasHoras: Number(heFeitasHoras),
             percentHe: Number(percentHe),
             hnFeitasHoras: Number(hnFeitasHoras),
             percentHn: Number(percentHn),
-            semanasFaltosas: Number(semanasFaltosas),
-            totalFaltas: Number(totalFaltas),
-            atrasosHoras: Number(atrasosHoras),
+            semanasFaltosas: Number(semanasFaltosas.current?.value ?? 0),
+            totalFaltas: Number(totalFaltas.current?.value ?? 0),
+            atrasosHoras: Number(atrasosHoras.current?.value ?? 0),
             possuiVT,
-            viagens: Number(viagens),
-            valorPassagens: valorPassagensFinal,
+            viagens: Number(viagens.current?.value ?? 0),
+            valorPassagens: valorPassagensFinal ?? 0,
         };
 
         setData(dadosFormulario);
 
-        // console.log(dadosFormulario);
-
         const result = calculateFinalValues(dadosFormulario, possuiVT);
         setFinalValues(result);
-        // console.log(result);
     }
 
     const formatter = new Intl.NumberFormat("pt-BR", {
@@ -185,23 +181,14 @@ export default function MainSection() {
                         percentHe={percentHe}
                         percentHn={percentHn}
                         possuiVT={possuiVT}
-                        salarioMensal={salarioMensal}
+                        salarioMensal={salarioMensal ?? null}
                         semanasFaltosas={semanasFaltosas}
-                        setAtrasosHoras={setAtrasosHoras}
-                        setDiasUteis={setDiasUteis}
-                        setDsrMes={setDsrMes}
                         setHeFeitasHoras={setHeFeitasHoras}
                         setHnFeitasHoras={setHnFeitasHoras}
-                        setJornadasMensal={setJornadasMensal}
                         setPercentHe={setPercentHe}
                         setPercentHn={setPercentHn}
                         setPossuiVT={setPossuiVT}
-                        setSalarioMensal={setSalarioMensal}
-                        setSemanasFaltosas={setSemanasFaltosas}
-                        setTotalFaltas={setTotalFaltas}
                         totalFaltas={totalFaltas}
-                        setValorPassagens={setValorPassagens}
-                        setViagens={setViagens}
                         valorPassagens={valorPassagens}
                         viagens={viagens}
                     />
