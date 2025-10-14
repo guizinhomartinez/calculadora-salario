@@ -109,6 +109,11 @@ export default function MainSection() {
             .replace(",", ".");
         const salarioNumber = Number(sanitized);
 
+        const sanitizedPassagm = valorPassagens
+            .replace(/[^\d.-]/g, "")
+            .replace(",", ".");
+        const valorPassagensFinal = Number(sanitizedPassagm);
+
         const dadosFormulario: DadosFormularioInterface = {
             salarioMensal: Number(salarioNumber),
             jornadasMensal: Number(jornadasMensal),
@@ -123,7 +128,7 @@ export default function MainSection() {
             atrasosHoras: Number(atrasosHoras),
             possuiVT,
             viagens: Number(viagens),
-            valorPassagens: Number(valorPassagens),
+            valorPassagens: valorPassagensFinal,
         };
 
         setData(dadosFormulario);
@@ -132,7 +137,7 @@ export default function MainSection() {
 
         const result = calculateFinalValues(dadosFormulario, possuiVT);
         setFinalValues(result);
-        console.log(result);
+        // console.log(result);
     }
 
     const formatter = new Intl.NumberFormat("pt-BR", {
